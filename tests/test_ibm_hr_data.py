@@ -161,3 +161,24 @@ def test_validator_rejects_duplicate_column_names():
     frame.columns = list(frame.columns[:-1]) + ["Age"]
     with pytest.raises(ValueError, match="duplicate column names"):
         validate_ibm_hr_data(frame)
+
+
+def test_loader_rejects_duplicate_raw_csv_headers(tmp_path):
+    header = EXPECTED_COLUMNS.copy()
+    header[-1] = " Age "
+    path = tmp_path / "duplicate_headers.csv"
+    path.write_text(
+        ",".join(EXPECTED_COLUMNS[:-1] + [" Age "]) + "\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_ibm_hr_data(path)
+
+
+def test_loader_rejects_blank_raw_csv_header(tmp_path):
+    header = EXPECTED_COLUMNS.copy()
+    header[0] = ""
+    path = tmp_path / "blank_header.csv"
+    path.write_text(",".join(header) + "\\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="blank column names"):
+        load_ibm_hr_data(path)
