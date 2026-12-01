@@ -38,6 +38,9 @@ def validate_ibm_hr_data(frame: pd.DataFrame) -> pd.DataFrame:
         raise TypeError("Expected a pandas DataFrame.")
     if frame.empty:
         raise ValueError("IBM HR dataset is empty.")
+    if frame.columns.has_duplicates:
+        duplicates = frame.columns[frame.columns.duplicated()].unique().tolist()
+        raise ValueError(f"IBM HR dataset contains duplicate column names: {duplicates}")
     if frame.columns.tolist() != EXPECTED_COLUMNS:
         raise ValueError("IBM HR dataset schema or column order does not match the documented 35-column schema.")
     if frame.isna().any().any():
