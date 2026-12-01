@@ -154,3 +154,10 @@ def test_analysis_script_exports_valid_json_tables_and_charts(tmp_path):
     ):
         assert (tmp_path / filename).is_file()
         assert (tmp_path / filename).stat().st_size > 0
+
+
+def test_validator_rejects_duplicate_column_names():
+    frame = pd.read_csv(DATA)
+    frame.columns = list(frame.columns[:-1]) + ["Age"]
+    with pytest.raises(ValueError, match="duplicate column names"):
+        validate_ibm_hr_data(frame)
