@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import csv
 import numpy as np
 import pandas as pd
 
@@ -74,7 +75,18 @@ def load_ibm_hr_data(path: str | Path) -> pd.DataFrame:
     source = Path(path)
     if not source.is_file():
         raise FileNotFoundError(f"IBM HR dataset not found: {source}")
+    with source.open("r", encoding="utf-8-sig", newline="") as handle:
+        header = next(csv.reader(handle), [])
+    normalized = [str(name).strip() for name in header]
+    if not normalized or any(not name for name in normalized):
+        raise ValueError("IBM HR dataset contains blank column names.")
+    if len(normalized) != len(set(normalized)):
+        duplicates = sorted({name for name in normalized if normalized.count(name) > 1})
+        raise ValueError(
+            f"IBM HR dataset contains duplicate column names after trimming: {duplicates}"
+        )
     frame = pd.read_csv(source)
+    frame.columns = [str(column).strip() for column in frame.columns]
     validate_ibm_hr_data(frame)
     return frame
 
