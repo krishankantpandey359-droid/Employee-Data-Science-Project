@@ -154,3 +154,44 @@ def test_analysis_script_exports_valid_json_tables_and_charts(tmp_path):
     ):
         assert (tmp_path / filename).is_file()
         assert (tmp_path / filename).stat().st_size > 0
+
+
+@pytest.mark.parametrize(
+    ("column", "value", "message"),
+    [
+        ("Education", 0, "Education"),
+        ("EnvironmentSatisfaction", 5, "EnvironmentSatisfaction"),
+        ("JobInvolvement", 0, "JobInvolvement"),
+        ("JobLevel", 6, "JobLevel"),
+        ("JobSatisfaction", 0, "JobSatisfaction"),
+        ("PerformanceRating", 5, "PerformanceRating"),
+        ("RelationshipSatisfaction", 0, "RelationshipSatisfaction"),
+        ("StockOptionLevel", 4, "StockOptionLevel"),
+        ("TrainingTimesLastYear", 7, "TrainingTimesLastYear"),
+        ("WorkLifeBalance", 0, "WorkLifeBalance"),
+        ("PercentSalaryHike", 101, "PercentSalaryHike"),
+        ("DailyRate", 0, "DailyRate"),
+        ("MonthlyRate", -1, "MonthlyRate"),
+        ("YearsAtCompany", -1, "YearsAtCompany"),
+    ],
+)
+def test_validator_rejects_out_of_domain_numeric_values(column, value, message):
+    frame = pd.read_csv(DATA)
+    frame.loc[0, column] = value
+    with pytest.raises(ValueError, match=message):
+        validate_ibm_hr_data(frame)
+
+
+@pytest.mark.parametrize(
+    ("column", "value", "message"),
+    [
+        ("EmployeeCount", 2, "EmployeeCount"),
+        ("Over18", "N", "Over18"),
+        ("StandardHours", 40, "StandardHours"),
+    ],
+)
+def test_validator_rejects_invalid_benchmark_constants(column, value, message):
+    frame = pd.read_csv(DATA)
+    frame.loc[0, column] = value
+    with pytest.raises(ValueError, match=message):
+        validate_ibm_hr_data(frame)
