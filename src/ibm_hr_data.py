@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import csv
 import numpy as np
 import pandas as pd
 
@@ -61,6 +62,9 @@ def validate_ibm_hr_data(frame: pd.DataFrame) -> pd.DataFrame:
         raise TypeError("Expected a pandas DataFrame.")
     if frame.empty:
         raise ValueError("IBM HR dataset is empty.")
+    if frame.columns.has_duplicates:
+        duplicates = frame.columns[frame.columns.duplicated()].unique().tolist()
+        raise ValueError(f"IBM HR dataset contains duplicate column names: {duplicates}")
     if frame.columns.tolist() != EXPECTED_COLUMNS:
         raise ValueError("IBM HR dataset schema or column order does not match the documented 35-column schema.")
     if frame.isna().any().any():
@@ -108,7 +112,21 @@ def load_ibm_hr_data(path: str | Path) -> pd.DataFrame:
     source = Path(path)
     if not source.is_file():
         raise FileNotFoundError(f"IBM HR dataset not found: {source}")
+    with source.open("r", encoding="utf-8-sig", newline="") as handle:
+        raw_header = next(csv.reader(handle), [])
+    normalized_header = [str(column).strip() for column in raw_header]
+    if not normalized_header or any(not name for name in normalized_header):
+        raise ValueError("IBM HR dataset contains blank column names.")
+    if len(normalized_header) != len(set(normalized_header)):
+        duplicates = sorted({
+            name for name in normalized_header
+            if normalized_header.count(name) > 1
+        })
+        raise ValueError(
+            f"IBM HR dataset contains duplicate column names after trimming whitespace: {duplicates}"
+        )
     frame = pd.read_csv(source)
+    frame.columns = [str(column).strip() for column in frame.columns]
     validate_ibm_hr_data(frame)
     return frame
 

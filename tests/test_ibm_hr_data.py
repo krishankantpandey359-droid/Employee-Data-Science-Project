@@ -195,3 +195,34 @@ def test_validator_rejects_invalid_benchmark_constants(column, value, message):
     frame.loc[0, column] = value
     with pytest.raises(ValueError, match=message):
         validate_ibm_hr_data(frame)
+
+
+def test_validator_rejects_duplicate_dataframe_columns():
+    frame = pd.read_csv(DATA)
+    columns = frame.columns.tolist()
+    columns[-1] = columns[0]
+    frame.columns = columns
+    with pytest.raises(ValueError, match="duplicate column names"):
+        validate_ibm_hr_data(frame)
+
+
+def test_loader_rejects_duplicate_raw_csv_headers(tmp_path):
+    path = tmp_path / "duplicate-headers.csv"
+    path.write_text(
+        "Age,Age,Attrition\\n"
+        "35,36,Yes\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_ibm_hr_data(path)
+
+
+def test_loader_rejects_blank_raw_csv_headers(tmp_path):
+    path = tmp_path / "blank-header.csv"
+    path.write_text(
+        "Age,,Attrition\\n"
+        "35,36,Yes\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="blank column names"):
+        load_ibm_hr_data(path)
