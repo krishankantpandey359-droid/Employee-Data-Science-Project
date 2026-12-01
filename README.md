@@ -1,5 +1,10 @@
 # Employee Attrition and Workforce EDA Portfolio Project
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Employee-Data-Science-Project/actions/workflows/notebook-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Employee-Data-Science-Project/actions/workflows/notebook-checks.yml)
+
+
 ## Project overview
 
 This repository contains two separate analysis tracks:
@@ -117,7 +122,3 @@ The source is a static public benchmark/example dataset. The upstream documentat
 ## Author
 
 Srishti Pandey, MCA Data Science
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch workflow run verified on 26 November 2026: [GitHub Actions run #45799982238](https://github.com/krishankantpandey359-droid/Employee-Data-Science-Project/actions/runs/45799982238). This confirms the configured automated checks, not every manual or deployment feature.
