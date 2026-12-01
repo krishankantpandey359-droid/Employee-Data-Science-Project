@@ -199,7 +199,9 @@ def test_validator_rejects_invalid_benchmark_constants(column, value, message):
 
 def test_validator_rejects_duplicate_dataframe_columns():
     frame = pd.read_csv(DATA)
-    frame.columns = list(frame.columns[:-1]) + ["YearsWithCurrManager"]
+    columns = frame.columns.tolist()
+    columns[-1] = columns[0]
+    frame.columns = columns
     with pytest.raises(ValueError, match="duplicate column names"):
         validate_ibm_hr_data(frame)
 
