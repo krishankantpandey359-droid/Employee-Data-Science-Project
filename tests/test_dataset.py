@@ -1,4 +1,6 @@
 from pathlib import Path
+import hashlib
+import json
 
 import numpy as np
 import pandas as pd
@@ -125,3 +127,19 @@ def test_iqr_outlier_review_does_not_remove_or_mutate_records():
     assert result["record_count"] == len(df)
     pd.testing.assert_frame_equal(df, original)
     assert all(item["count"] >= 0 for item in result["iqr_outlier_review"].values())
+
+
+def test_supplementary_sample_metadata_matches_exact_file_bytes():
+    metadata_path = Path(__file__).resolve().parents[1] / "employee_sample_metadata.json"
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    payload = DATA_PATH.read_bytes()
+
+    assert metadata["file_size_bytes"] == len(payload)
+    assert metadata["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert metadata["git_blob_sha"]
+    assert metadata["rows"] == len(pd.read_csv(DATA_PATH))
+    assert metadata["columns"] == EXPECTED_COLUMNS
+    assert metadata["original_source"] is None
+    assert metadata["licence_status"] == "unknown"
+    assert metadata["redistribution_permission"] == "unknown"
+    assert metadata["field_semantics"]["salary"].startswith("Numeric sample field")

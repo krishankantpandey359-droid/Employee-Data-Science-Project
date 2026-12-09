@@ -1,0 +1,30 @@
+{
+  "dataset_name": "Supplementary 50-row employee-style teaching sample",
+  "file": "Employee Dataset.csv",
+  "rows": 50,
+  "columns": [
+    "id",
+    "groups",
+    "age",
+    "healthy_eating",
+    "active_lifestyle",
+    "salary"
+  ],
+  "file_size_bytes": 940,
+  "sha256": "882f4ee7a3a9afcfafaea6f35e5b94cbc21da3a77872520adc2f4938d43eeacf",
+  "git_blob_sha": "6145cab8e745c5be61eb626f2c32848944455207",
+  "original_source": null,
+  "original_publisher": null,
+  "retrieval_date": null,
+  "source_version": null,
+  "licence_status": "unknown",
+  "redistribution_permission": "unknown",
+  "field_semantics": {
+    "groups": "Undocumented group labels; no meaning is inferred.",
+    "salary": "Numeric sample field; currency and period are undocumented.",
+    "healthy_eating": "Scale and collection method are undocumented.",
+    "active_lifestyle": "Scale and collection method are undocumented."
+  },
+  "provenance_status": "Supplied supplementary exercise sample; independent origin and sampling method are undocumented.",
+  "interpretation": "The SHA-256 and Git blob SHA identify the exact committed bytes. They do not prove ownership, accuracy, representativeness or permission to redistribute."
+}
