@@ -85,6 +85,12 @@ sqlite3 employee_attrition.db < sql/employee_attrition_analysis.sql
 
 Confirm the imported table has 1,470 records and 35 columns before interpreting query results.
 
+## How this project differs from the companion Arrowstack Task 1
+
+This repository focuses on a reproducible analytics workflow: schema validation, reusable Python summaries, a command-line reporting pipeline, and five SQLite business-analysis queries. Its IBM HR benchmark results are descriptive. It does not train or validate an employee attrition prediction model.
+
+The companion [Arrowstack Task 1 project](https://github.com/krishankantpandey359-droid/Arrowstack--Task-1-Employee-Attrition--EDA) uses the same 1,470-row IBM HR benchmark but focuses on deeper exploratory statistics, including confidence intervals, effect sizes, Chi-square and Mann-Whitney tests, and Benjamini-Hochberg multiple-testing adjustment. The shared benchmark means these are complementary analyses of the same source data, not independent datasets or separate prediction models.
+
 ## Supplementary project: original 50-row employee-style sample
 
 The original `Employee Dataset.csv` and `Employee_Data_Science_Project_FINAL (1).ipynb` remain as a separate beginner-level EDA exercise.
