@@ -89,7 +89,7 @@ Confirm the imported table has 1,470 records and 35 columns before interpreting 
 
 The original `Employee Dataset.csv` and `Employee_Data_Science_Project_FINAL (1).ipynb` remain as a separate beginner-level EDA exercise.
 
-This sample contains 50 records and six fields: `id`, `groups`, `age`, `healthy_eating`, `active_lifestyle`, and `salary`. Its source, sampling method, salary unit, group meanings and score scales are undocumented. Interpret it only as a supplied exercise sample.
+This sample contains 50 records and six fields: `id`, `groups`, `age`, `healthy_eating`, `active_lifestyle`, and `salary`. Its source, sampling method, salary unit, group meanings and score scales are undocumented. Interpret it only as a supplied exercise sample. The exact committed file is fingerprinted in `employee_sample_metadata.json` and checked by the test suite. The checksum confirms file identity only; it does not establish source ownership, a licence, or permission to redistribute.
 
 The existing `src/employee_data.py` module is specific to this six-column sample. It does not validate the IBM benchmark. The IBM-specific logic is kept separately in `src/ibm_hr_data.py`.
 
