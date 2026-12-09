@@ -118,6 +118,6 @@ The source is a static public benchmark/example dataset. The upstream documentat
 
 Srishti Pandey, MCA Data Science
 
-## Latest GitHub Actions validation
+## GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47532809660](https://github.com/krishankantpandey359-droid/Employee-Data-Science-Project/actions/runs/47532809660). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/Employee-Data-Science-Project/actions/workflows/notebook-checks.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
